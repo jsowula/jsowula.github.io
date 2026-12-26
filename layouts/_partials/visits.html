@@ -1,0 +1,11 @@
+<ol class="entries places">
+{{- range . }}
+  <li>
+    <div class="when">{{ .place }}<small>{{ .when }}</small></div>
+    <div>
+      <h4 class="name"{{ with .lang }} lang="{{ . }}"{{ end }}>{{ .title }}</h4>
+      <p>{{ .about }}</p>
+    </div>
+  </li>
+{{- end }}
+</ol>

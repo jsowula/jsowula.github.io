@@ -1,0 +1,26 @@
+{{- /* All courses with their evaluations and comments, newest first: by the last semester of a course, then by its first one */ -}}
+{{- $courses := slice -}}
+{{- range (site.GetPage "/teaching").RegularPages -}}
+  {{- $page := . }}{{ $where := print "content" .Path ".md" }}{{ $evaluations := slice }}{{ $comments := slice -}}
+  {{- if not .Params.evaluations }}{{ errorf "%s: the course needs at least one evaluation" $where }}{{ end -}}
+  {{- range $i, $e := .Params.evaluations -}}
+    {{- $s := partial "semester.html" (dict "semester" .semester "where" $where) -}}
+    {{- $number := dict -}}
+    {{- range $line, $form := dict "responses" `^\d+$` "course" `^[1-5](\.\d)?$` "lecturer" `^[1-5](\.\d)?$` -}}
+      {{- $value := string (index $e $line) -}}
+      {{- if findRE $form $value }}{{ $number = merge $number (dict $line (float $value)) }}{{ else -}}
+        {{- $number = merge $number (dict $line 1.0) }}{{ errorf "%s: the evaluation of %s needs a line like \"%s: %s\"" $where (string $e.semester) $line (cond (eq $line "responses") "25" "1.3") }}{{ end -}}
+    {{- end -}}
+    {{- $evaluations = $evaluations | append (dict "name" $page.Title "season" $s.season "year" $s.year "order" $s.order "key" (printf "%06.1f-%03d" (sub 9999 $s.order) $i)
+      "semester" (print .semester (cond (isset . "group") (print ", group " .group) "")) "responses" (int $number.responses) "course" $number.course "lecturer" $number.lecturer) -}}
+  {{- end -}}
+  {{- range $i, $c := .Params.comments -}}
+    {{- $s := partial "semester.html" (dict "semester" .semester "where" $where) -}}
+    {{- $comments = $comments | append (merge $c (dict "key" (printf "%06.1f-%03d" (sub 9999 $s.order) $i))) -}}
+  {{- end -}}
+  {{- $evaluations = sort $evaluations "key" }}{{ $last := index $evaluations 0 }}{{ $first := index $evaluations (sub (len $evaluations) 1) -}}
+  {{- $courses = $courses | append (dict "page" . "evaluations" $evaluations "comments" (sort $comments "key") "last" $last "first" $first
+    "key" (printf "%06.1f-%06.1f-%s" (sub 9999 $last.order) (sub 9999 $first.order) .Path)) -}}
+{{- end -}}
+{{- $sorted := sort $courses "key" -}}
+{{- return $sorted -}}

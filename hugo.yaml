@@ -1,0 +1,37 @@
+# Settings of the website. The texts are in the folders content and data.
+
+baseURL: https://jakubsowula.eu/
+title: Jakub Sowula
+locale: en
+
+params:
+  description: "Jakub Sowula, postdoctoral researcher and lecturer in political science at the University of Tübingen: research, teaching, projects, public appearances and contact."
+  email: jakub.sowula@uni-tuebingen.de
+  links:
+    - name: Google Scholar
+      url: https://scholar.google.com/citations?user=wB2pjXIAAAAJ&hl=en
+    - name: ORCID
+      url: https://orcid.org/0000-0001-9888-4905
+    - name: University page
+      url: https://uni-tuebingen.de/en/201526
+
+menus:
+  main:
+    - { name: Research, pageRef: /research, weight: 1 }
+    - { name: Teaching, pageRef: /teaching, weight: 2 }
+    - { name: Projects, pageRef: /projects, weight: 3 }
+    - { name: Appearances, pageRef: /appearances, weight: 4 }
+    - { name: Contact, pageRef: /contact, weight: 5 }
+
+# Courses, projects and the legal texts are shown on the pages Teaching, Projects and Contact.
+# They do not get pages of their own.
+cascade:
+  - target: { path: "{/teaching/*,/projects/*,/legal}" }
+    build: { render: never }
+
+disableKinds: [taxonomy, term, rss]
+enableRobotsTXT: true
+markup:
+  goldmark:
+    renderHooks:
+      link: { useEmbedded: always }     # links such as /projects/ in the texts always find their page

@@ -1,0 +1,5 @@
+{{- /* "Winter 2026/27" as season, year and a number that puts the semesters in order */ -}}
+{{- $parts := slice "" "Winter" "2000" "2000" -}}
+{{- with findRESubmatch `^(Winter|Summer) ((\d{4})(?:/\d{2})?)$` (string .semester) 1 }}{{ $parts = index . 0 }}{{ else }}{{ errorf "%s: %q is not a semester. Please write it like Winter 2026/27 or Summer 2026" .where (string .semester) }}{{ end -}}
+{{- $semester := dict "season" (index $parts 1) "year" (index $parts 2) "order" (add (float (index $parts 3)) (cond (eq (index $parts 1) "Winter") 0.5 0.0)) -}}
+{{- return $semester -}}

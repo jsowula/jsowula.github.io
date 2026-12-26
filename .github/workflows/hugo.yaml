@@ -1,0 +1,58 @@
+# Builds the website with Hugo and puts it online after every change.
+# If something in the files is wrong, this stops with a message and the website stays as it was.
+name: Build and put online
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:             # a button to start it by hand
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.172.1          # stays at this version until you change it
+  TZ: Europe/Berlin
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v7
+      - name: Find out the address of the website
+        id: pages
+        uses: actions/configure-pages@v6
+      - name: Install Hugo
+        run: |
+          curl -sfL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" -o "${RUNNER_TEMP}/hugo.tar.gz"
+          mkdir -p "${HOME}/.local/bin"
+          tar -xzf "${RUNNER_TEMP}/hugo.tar.gz" -C "${HOME}/.local/bin" hugo
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+      - name: Build the website
+        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Hand over the finished pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Put them online
+        id: deployment
+        uses: actions/deploy-pages@v5

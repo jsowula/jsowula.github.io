@@ -1,0 +1,66 @@
+# Conferences, newest first. The page shows them in the order of this file.
+
+- place: Gwangju
+  when: "2027"
+  title: "The complexity-validation trade-off: What LLMs change about sociological research tasks"
+  about: "ISA World Congress of Sociology (accepted). With Stephanie Buchholz, Andrew Zola, Tobias Böger and Emmanuele Ferragina"
+
+- place: Lisbon
+  when: "2026"
+  title: "Too big to code? Conceptual overlap as the binding constraint in LLM-based political text classification"
+  about: "ESPAnet. With Erwin Gielens"
+
+- place: London
+  when: "2026"
+  title: "Too big to code? Limits and possibilities of ChatGPT for large-scale political text classification"
+  about: "AI and the Future of Social Welfare, London School of Economics. With Erwin Gielens"
+
+- place: Bremen
+  when: "2026"
+  title: "Healing the Achilles’ heel of welfare state legitimacy? Survey evidence on the origins and malleability of benefit overuse beliefs among adolescents"
+  about: "DIFIS International Scientific Workshop. With Tijs Laenen"
+
+- place: Milan
+  when: "2025"
+  title: "Healing the Achilles’ heel of welfare state legitimacy? Survey evidence on the origins and malleability of benefit overuse beliefs among adolescents"
+  about: "ESPAnet. With Tijs Laenen"
+
+- place: Milan
+  when: "2025"
+  title: "Diminishing returns? Revisiting the welfare state-poverty association"
+  about: "ESPAnet. With Lyle Scruggs"
+
+- place: Tampere
+  when: "2024"
+  title: "Goodbye human annotators? Content analysis of social policy debates using ChatGPT"
+  about: "ESPAnet. With Erwin Gielens"
+
+- place: Thessaloniki
+  when: "2023"
+  title: "Prospective teachers’ use of construal-based intuitive explanations in science instructions"
+  about: "EARLI. With Sebastian Tempelmann and Trix Cacchione"
+
+- place: Thessaloniki
+  when: "2023"
+  title: "Do I need to know the unemployment rate? Connecting knowledge to welfare attitudes via deservingness"
+  about: "EARLI"
+
+- place: Rio de Janeiro
+  when: "2023"
+  title: "The future of the Swiss welfare state: Deservingness and welfare attitudes among youth"
+  about: "SASE"
+
+- place: Vienna
+  when: "2022"
+  title: "The perceived dilemma between debt reduction and a fair society: Saving for a rainy day without increasing poverty"
+  about: "ESPAnet. With Martin Seeleib-Kaiser"
+
+- place: Tyrol
+  when: "2022"
+  title: "Political knowledge, deservingness and welfare attitudes"
+  about: "DACH-Nachwuchsakademie, University College of Teacher Education Tyrol (poster)"
+
+- place: Leuven
+  when: "2021"
+  title: "Back to school: Deservingness and welfare attitudes from a student’s perspective"
+  about: "ESPAnet"

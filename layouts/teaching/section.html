@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{- $courses := partialCached "courses.html" . }}{{ $all := slice }}{{ $responses := 0 }}{{ $oldest := dict }}
+{{- range $courses }}{{ range .evaluations }}{{ $all = $all | append . }}{{ $responses = add $responses .responses }}{{ if or (not $oldest) (lt .order $oldest.order) }}{{ $oldest = . }}{{ end }}{{ end }}{{ end }}
+<section class="page" aria-labelledby="h-teaching">
+<h2 id="h-teaching" tabindex="-1">{{ .Title }}</h2>
+
+<h3>Student evaluations</h3>
+<p>Average grades from {{ len $all }} course evaluations at the University of Tübingen since {{ lower $oldest.season }} {{ $oldest.year }}, with {{ $responses }} responses. 1 is very good, 5 is insufficient.</p>
+<div class="grades">
+{{ partial "scale.html" (dict "grade" "course" "evaluations" $all) }}
+{{ partial "scale.html" (dict "grade" "lecturer" "evaluations" $all) }}
+<ol class="axis" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ol>
+</div>
+<p class="note">Each dot is one evaluation.</p>
+
+<h3>Courses</h3>
+<ol class="entries courses">
+{{- range $course := $courses }}
+  <li>
+    <div class="when">{{ .last.year }}<small>{{ .last.season }} semester</small></div>
+    <div>
+      <h4 class="name">{{ .page.Title }}</h4>
+      <p class="kind">{{ .page.Params.format }}</p>
+      {{ .page.Content }}
+      <table>
+        <thead><tr><th scope="col">Semester</th><th scope="col">Responses</th><th scope="col">Course</th><th scope="col">Lecturer</th></tr></thead>
+        <tbody>
+        {{- range .evaluations }}
+          <tr><th scope="row">{{ .semester }}</th><td>{{ .responses }}</td><td class="grade">{{ printf "%.1f" .course }}</td><td class="grade">{{ printf "%.1f" .lecturer }}</td></tr>
+        {{- end }}
+        </tbody>
+      </table>
+      {{- with .comments }}
+      <ul class="comments">
+      {{- range . }}
+        {{- $below := slice }}{{ with or .in_english .note }}{{ $below = $below | append . }}{{ end }}
+        {{- if gt (len $course.evaluations) 1 }}{{ $below = $below | append (printf "(%s)" (replace .semester " " "\u00a0")) }}{{ end }}
+        <li><q{{ if .in_english }} lang="de"{{ end }}>{{ strings.TrimSpace .said }}</q>{{ with $below }}<p class="note">{{ delimit . " " }}</p>{{ end }}</li>
+      {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+  </li>
+{{- end }}
+</ol>
+
+<div class="text">
+{{ .Content }}
+</div>
+</section>
+{{ end }}

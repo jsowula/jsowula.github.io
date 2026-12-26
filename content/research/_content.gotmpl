@@ -1,0 +1,8 @@
+{{- /* Makes one page for every heading and every keyword in data/topics.yaml. Nothing to change here. */ -}}
+{{- $sitemap := dict "priority" -1 -}}
+{{- range $topic := hugo.Data.topics -}}
+  {{- $.AddPage (dict "path" (partial "slug.html" $topic.name) "title" $topic.name "sitemap" $sitemap "params" (dict "topic" $topic.name "keywords" $topic.keywords)) -}}
+  {{- range $topic.keywords -}}
+    {{- $.AddPage (dict "path" (partial "slug.html" .) "title" . "sitemap" $sitemap "params" (dict "topic" $topic.name "keywords" (slice .))) -}}
+  {{- end -}}
+{{- end -}}

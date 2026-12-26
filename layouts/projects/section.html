@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- /* Newest first, projects that began in the same month by their weight. A project moves to "Completed" when its last month is over */ -}}
+{{- $list := slice }}{{ $running := slice }}{{ $done := slice }}{{ $month := now.Format "2006-01" }}
+{{- range .RegularPages }}
+  {{- $from := partial "month.html" (dict "month" .Params.from "where" (print "content" .Path ".md") "number" true) }}
+  {{- $list = $list | append (dict "page" . "key" (printf "%06d-%04d-%s" (sub 999999 $from) .Weight .Title)) }}
+{{- end }}
+{{- range sort $list "key" }}{{ with .page }}{{ if and .Params.to (lt (string .Params.to) $month) }}{{ $done = $done | append . }}{{ else }}{{ $running = $running | append . }}{{ end }}{{ end }}{{ end }}
+<section class="page" aria-labelledby="h-projects">
+<h2 id="h-projects" tabindex="-1">{{ .Title }}</h2>
+<h3>Current projects</h3>
+<ul class="rows">
+{{- range $running }}{{ partial "project.html" . }}{{ end }}
+</ul>
+{{- with $done }}
+<h3>Completed</h3>
+<ul class="rows">
+{{- range . }}{{ partial "project.html" . }}{{ end }}
+</ul>
+{{- end }}
+{{ .Content }}
+</section>
+{{ end }}

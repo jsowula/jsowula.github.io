@@ -1,0 +1,7 @@
+{{- /* 2026-12 becomes Dec 2026, or the number 202612 for sorting */ -}}
+{{- $names := slice "Jan" "Feb" "Mar" "Apr" "May" "June" "July" "Aug" "Sept" "Oct" "Nov" "Dec" }}{{ $result := cond (eq .number true) 0 "" -}}
+{{- with findRESubmatch `^(\d{4})-(0[1-9]|1[0-2])$` (string .month) 1 -}}
+  {{- $year := index . 0 1 }}{{ $month := int (strings.TrimPrefix "0" (index . 0 2)) -}}
+  {{- if $.number }}{{ $result = add (mul (int $year) 100) $month }}{{ else }}{{ $result = print (index $names (sub $month 1)) " " $year }}{{ end -}}
+{{- else }}{{ errorf "%s: %q is not a month. Please write it like 2026-12" .where (string .month) }}{{ end -}}
+{{- return $result -}}

@@ -1,0 +1,2 @@
+{{- /* "Welfare state change" becomes welfare-state-change, ä becomes ae */ -}}
+{{- return (replaceRE `[^a-z0-9]+` "-" (. | lower | replaceRE "ä" "ae" | replaceRE "ö" "oe" | replaceRE "ü" "ue" | replaceRE "ß" "ss")) -}}

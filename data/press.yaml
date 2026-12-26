@@ -1,0 +1,22 @@
+# Press and blogs, newest first. more: a second link, for example to a translation.
+
+- title: "Integrative Neukonzeption der Vorlesung „Empirical Methods in Political Science II“"
+  lang: de
+  when: September 2026
+  link: https://www.dvpw.de/blog/integrative-neukonzeption-der-vorlesung-empirical-methods-in-political-science-ii-ein-lehrprojekt-von-jakub-sowula
+  about: "Blog of the German Political Science Association (DVPW), series on outstanding teaching"
+
+- title: "Von Jugendlichen, Sozialpolitik und Fehlinformationen"
+  lang: de
+  when: June 2025
+  link: https://www.education.bkd.be.ch/de/start/rubriken/phbern/education-2-25/forschungsprojekt-von-jugendlichen-sozialpolitik-und-fehlinformationen.html
+  about: "Article by Sandra Liechti about my research with young people, in EDUCATION 2.25, the education magazine of the canton of Bern"
+
+- title: "Von wegen zu jung für (Sozial)politik!"
+  lang: de
+  when: September 2024
+  link: https://www.defacto.expert/2024/09/10/von-wegen-zu-jung-fuer-sozialpolitik/
+  about: "Article on DeFacto, a Swiss platform for political science"
+  more:
+    text: French version
+    link: https://www.defacto.expert/2024/10/11/trop-jeune-pour-la-politique-sociale-mon-oeil/?lang=fr

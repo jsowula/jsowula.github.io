@@ -1,0 +1,4 @@
+{{- /* a heading or keyword as a link to its page */ -}}
+{{- with site.GetPage (print "/research/" (partial "slug.html" .name)) -}}
+<a href="{{ .RelPermalink }}"{{ if eq . $.page }} aria-current="page"{{ end }}>{{ $.name }}</a>
+{{- end -}}

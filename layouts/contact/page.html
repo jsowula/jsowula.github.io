@@ -1,0 +1,26 @@
+{{ define "main" }}
+<section class="page" aria-labelledby="h-contact">
+<h2 id="h-contact" tabindex="-1">{{ .Title }}</h2>
+<div class="lead">{{ .Content }}</div>
+<p class="mail"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+<p class="links">{{ range site.Params.links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</p>
+<p class="address">{{ range $i, $line := .Params.address }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}</p>
+<h3>Short CV</h3>
+<dl class="rows">
+{{- range hugo.Data.cv.cv }}
+  <div><dt>{{ .when }}</dt><dd>{{ .what }}</dd></div>
+{{- end }}
+</dl>
+<h3>Other roles</h3>
+<ul class="rows">
+{{- range hugo.Data.cv.roles }}
+  <li>{{ . }}</li>
+{{- end }}
+</ul>
+{{- with site.GetPage "/legal" }}
+<div class="text legal" lang="de">
+{{ .Content }}
+</div>
+{{- end }}
+</section>
+{{ end }}

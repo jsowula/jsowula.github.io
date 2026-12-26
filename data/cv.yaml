@@ -1,0 +1,20 @@
+# Short CV and other roles on the page Contact, newest first.
+
+cv:
+  - when: Since 2024
+    what: "Postdoctoral researcher and lecturer, Comparative Public Policy, University of Tübingen"
+  - when: "2025"
+    what: "PhD in political science, University of Tübingen (summa cum laude)"
+  - when: 2020–2025
+    what: "Lecturer and research fellow, Bern University of Teacher Education"
+  - when: "2023"
+    what: "Invited research fellow, KU Leuven"
+  - when: 2019–2020
+    what: "Teacher of civics, economics and mathematics, Gymnasium Spaichingen"
+  - when: "2018"
+    what: "First state examination in politics, economics and mathematics, University of Tübingen"
+
+roles:
+  - "Steering committee, Welfare Attitudes Research Network (WARN)"
+  - "Advisory board, Integrata Foundation for the Humane Use of Information Technology and Artificial Intelligence"
+  - "Advisory board, Polis e.V."

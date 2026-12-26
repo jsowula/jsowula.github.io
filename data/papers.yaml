@@ -1,0 +1,137 @@
+# All papers. To add one, copy a block, paste it anywhere in the list and change the text.
+# Papers with a year come first, newest on top. Papers without a year follow in the order of this file and show their status.
+#
+# title, where: in quotation marks, because they often contain a colon
+# with:         the co-authors
+# link:         can be left out
+# lang: de      only for German titles
+# topics:       the headings on the page Research under which the paper is listed
+# keywords:     the keywords on the start page that lead to the paper, spelled as in topics.yaml
+
+- title: "Confidently wrong: Benefit overuse beliefs and deservingness among adolescents"
+  year: 2027
+  with: [Tijs Laenen]
+  where: "Social Policy & Administration, 61(1), 1–13"
+  link: https://doi.org/10.1111/spol.70096
+  topics: [Welfare State]
+  keywords: [Welfare attitudes, Deservingness, Political knowledge, Misinformation, Young people]
+
+- title: "Goodbye human annotators? Content analysis of social policy debates using ChatGPT"
+  year: 2026
+  with: [Erwin Gielens, Philip Leifeld]
+  where: "Journal of Social Policy, 55(2), 385–404"
+  link: https://doi.org/10.1017/S0047279424000382
+  topics: [Artificial Intelligence]
+  keywords: [Language models, Text classification, Chatbots]
+
+- title: "Armut ohne Agenda? Parteipolitische Programme zur Armutsprävention und Armutsbekämpfung"
+  year: 2026
+  lang: de
+  with: [Martin Seeleib-Kaiser]
+  where: "In A. Koch (Ed.), SDG 1: Keine Armut. J.B. Metzler"
+  link: https://doi.org/10.1007/978-3-662-72463-7_89-1
+  topics: [Welfare State]
+  keywords: [Poverty]
+
+- title: "Intentional water and tired wood: Exploring causes for primary teachers’ reference to intuitive construals in science education"
+  year: 2025
+  with: [Sebastian Tempelmann, Trix Cacchione]
+  where: "International Journal of Science Education, 47(3), 379–398"
+  link: https://doi.org/10.1080/09500693.2024.2324852
+  topics: [Science education]
+  keywords: [Science education]
+
+- title: "Decent work and welfare states: Two sides of the same coin?"
+  year: 2025
+  with: [Martin Seeleib-Kaiser, Leonid Shvyrev]
+  where: "In The Elgar Companion to Decent Work and the Sustainable Development Goals, 577–603. Edward Elgar"
+  link: https://doi.org/10.4337/9781035300907.00058
+  topics: [Welfare State]
+  keywords: [Decent work]
+
+- title: "Deservingness and welfare attitudes through young eyes: The future of the Swiss welfare state"
+  year: 2024
+  where: "Swiss Political Science Review, 30(3), 280–308"
+  link: https://doi.org/10.1111/spsr.12606
+  topics: [Welfare State]
+  keywords: [Welfare attitudes, Deservingness, Young people]
+
+- title: "The end of welfare states as we know them? A multidimensional perspective"
+  year: 2024
+  with: [Franziska Gehrig, Lyle Scruggs, Martin Seeleib-Kaiser, Gabriela Ramalho Tafoya]
+  where: "Social Policy & Administration, 58(5), 785–799"
+  link: https://doi.org/10.1111/spol.12990
+  topics: [Welfare State]
+  keywords: [Welfare state change]
+
+- title: "Mind the gap: Young people and welfare-state related knowledge in deservingness and welfare attitude research"
+  year: 2024
+  where: "Journal of European Social Policy, 34(1), 101–114"
+  link: https://doi.org/10.1177/09589287231222884
+  topics: [Welfare State, Political Education]
+  keywords: [Welfare attitudes, Deservingness, Political knowledge, Young people]
+
+- title: "The perceived dilemma between debt reduction and a fair society: Saving for a rainy day without increasing poverty?"
+  year: 2023
+  with: [Martin Seeleib-Kaiser]
+  where: "In B. Greve (Ed.), Welfare States in a Turbulent Era, 48–70. Edward Elgar"
+  topics: [Welfare State]
+  keywords: [Poverty, Austerity]
+
+- title: "Naturwissenschaftsdidaktische Kompetenzen von Primarlehrpersonen fördern"
+  year: 2021
+  lang: de
+  with: [Sebastian Tempelmann]
+  where: "Progress in Science Education, 4(2), 52–62"
+  link: https://doi.org/10.25321/prise.2021.1147
+  topics: [Science education]
+  keywords: [Science education]
+
+- title: "The genesis of welfare regime theory"
+  year: 2020
+  with: [Martin Seeleib-Kaiser]
+  where: "In C. Aspalter (Ed.), Ideal Types in Comparative Social Policy, 41–60. Routledge"
+  topics: [Welfare State]
+  keywords: [Welfare regimes]
+
+- title: "Mythen der vergleichenden Sozialpolitikforschung? Permanente Austerität und wohlfahrtsstaatliches Retrenchment"
+  year: 2018
+  lang: de
+  with: [Constantin Reinprecht, Martin Seeleib-Kaiser]
+  where: "Sozialer Fortschritt, 67(8–9), 783–805"
+  link: https://www.jstor.org/stable/45018360
+  topics: [Welfare State]
+  keywords: [Welfare state change, Austerity]
+
+- title: "Effects of social policies on socio-economic outcomes: A multidimensional framework of welfare state change"
+  status: Accepted
+  with: [Martin Seeleib-Kaiser]
+  where: "Oxford University Press handbook"
+  topics: [Welfare State]
+  keywords: [Welfare state change]
+
+- title: "How (not) to classify political texts with large language models"
+  status: Working paper
+  with: [Erwin Gielens]
+  topics: [Artificial Intelligence]
+  keywords: [Language models, Text classification]
+
+- title: "When welfare states work, and when they fall short: Social insurance generosity, poverty, and the shifting composition of the poor"
+  status: Working paper
+  with: [Lyle Scruggs]
+  where: "Earlier version: LIS Working Paper 910"
+  link: https://www.lisdatacenter.org/wps/liswps/910.pdf
+  topics: [Welfare State]
+  keywords: [Poverty]
+
+- title: "The (in)convenient chatbot: A survey experiment on source attribution and motivated scepticism toward true statistics"
+  status: Working paper
+  with: [the students of the Pulse of the People seminar]
+  topics: [Artificial Intelligence]
+  keywords: [Chatbots, Motivated reasoning, Misinformation, Students as partners]
+
+- title: "The complexity-validation trade-off: What LLMs change about sociological research tasks"
+  status: Working paper
+  with: [Stephanie Buchholz, Andrew Zola, Tobias Böger, Emmanuele Ferragina]
+  topics: [Artificial Intelligence]
+  keywords: [Language models, Validation]

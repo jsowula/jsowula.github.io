@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{- $papers := partialCached "papers.html" . }}{{ $out := where $papers "year" "ne" nil }}
+<section class="page" aria-labelledby="h-research">
+<h2 id="h-research" tabindex="-1">{{ .Title }}</h2>
+<p>{{ len $out }} publications and {{ sub (len $papers) (len $out) }} papers in progress.</p>
+{{- range hugo.Data.topics }}
+<h3>{{ .name }}</h3>
+{{ partial "entries.html" (dict "tag" "h4" "papers" (where $papers "topics" "intersect" (slice .name))) }}
+{{- range .subheadings }}
+<h4 class="sub">{{ . }}</h4>
+{{ partial "entries.html" (dict "tag" "h5" "papers" (where $papers "topics" "intersect" (slice .))) }}
+{{- end }}
+{{- end }}
+{{ .Content }}
+</section>
+{{ end }}

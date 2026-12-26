@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}, {{ site.Title }}{{ end }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $about := or .Description (and .Params.topic (printf "Papers by %s on this topic: %s." site.Title .Title)) site.Params.description }}
+  <meta name="description" content="{{ $about }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}, {{ site.Title }}{{ end }}">
+  <meta property="og:description" content="{{ $about }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "share.png" | absURL }}">
+  {{- if ne .Kind "404" }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- end }}
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}">
+  {{- if .IsHome }}
+  {{ partial "person.html" . }}
+  {{- end }}
+  <link rel="preload" href="{{ "fonts/instrument-sans.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{- with resources.Get "css/style.css" | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{- end }}
+</head>
+<body{{ if not .IsHome }} class="open"{{ end }}>
+<script>
+/* The form of the page for this window, set before anything is drawn:
+   columns (three topics side by side), rows (one below the other) or stack (phones). side: the words stay visible next to an open page. flow: the start page scrolls */
+function windowForm() {
+  const w = document.documentElement.clientWidth, h = innerHeight, form = w < 560 ? "stack" : w < 900 ? "rows" : "columns";
+  const flow = form === "stack" || h < (form === "rows" ? 640 : 540), side = !flow && form === "columns";
+  for (const [name, on] of Object.entries({ stack: form === "stack", flow, side })) document.body.classList.toggle(name, on);
+  return { form, flow, side };
+}
+windowForm();
+</script>
+
+<header>
+  <h1><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></h1>
+  <nav aria-label="Pages">
+    {{- range site.Menus.main }}
+    <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </nav>
+</header>
+
+<div id="home">
+  <section id="intro" aria-label="Introduction">{{ site.Home.Content }}</section>
+  <div id="frame">
+    <canvas id="wall" aria-hidden="true"></canvas>
+    <nav id="words" aria-label="Research topics">
+      {{- range hugo.Data.topics }}
+      <section style="--colour: {{ .colour | safeCSS }}">
+        <h2>{{ partial "word.html" (dict "name" .name "page" $) }}</h2>
+        <ul>
+          {{- range .keywords }}
+          <li>{{ partial "word.html" (dict "name" . "page" $) }}</li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </nav>
+  </div>
+</div>
+
+<main>
+{{- block "main" . }}{{ end -}}
+</main>
+
+{{ range slice "letters.js" "wall.js" "site.js" }}
+{{- with resources.Get (print "js/" .) | fingerprint }}<script src="{{ .RelPermalink }}"></script>
+{{ end }}
+{{- end -}}
+</body>
+</html>

@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{- $papers := where (partialCached "papers.html" .) "keywords" "intersect" .Params.keywords }}{{ $id := print "h-" (path.Base .Path) }}
+<section class="page" aria-labelledby="{{ $id }}">
+<h2 id="{{ $id }}" tabindex="-1">{{ .Title }}</h2>
+{{- with len $papers }}
+<p>{{ . }} {{ if eq . 1 }}paper{{ else }}papers{{ end }}</p>
+{{- else }}
+<p>No papers yet.</p>
+{{- end }}
+{{ partial "entries.html" (dict "tag" "h3" "papers" $papers) }}
+</section>
+{{ end }}

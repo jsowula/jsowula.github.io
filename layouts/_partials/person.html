@@ -1,0 +1,8 @@
+{{- /* tells search engines who this website is about */ -}}
+{{- $links := slice }}{{ range site.Params.links }}{{ $links = $links | append .url }}{{ end -}}
+{{- $person := dict
+  "@context" "https://schema.org" "@type" "Person" "name" site.Title "honorificPrefix" "Dr."
+  "jobTitle" "Postdoctoral researcher and lecturer"
+  "affiliation" (dict "@type" "CollegeOrUniversity" "name" "University of Tübingen")
+  "email" (print "mailto:" site.Params.email) "url" site.Home.Permalink "sameAs" $links -}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>

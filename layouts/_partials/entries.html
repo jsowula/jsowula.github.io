@@ -1,0 +1,18 @@
+{{- /* a list of papers. tag: the level of the titles */ -}}
+{{- $tag := .tag -}}
+<ol class="entries">
+{{- range .papers }}
+  <li>
+    <div class="when{{ if not .year }} word{{ end }}">{{ or .year .status }}</div>
+    <div>
+      {{ printf "<%s class=\"name\"%s>" $tag (cond (not .lang) "" (printf " lang=\"%s\"" .lang)) | safeHTML }}{{ if .link }}<a href="{{ .link }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}{{ printf "</%s>" $tag | safeHTML }}
+      {{- with .with }}
+      <p>With {{ delimit . ", " " and " }}</p>
+      {{- end }}
+      {{- with .where }}
+      <p>{{ . }}</p>
+      {{- end }}
+    </div>
+  </li>
+{{- end }}
+</ol>

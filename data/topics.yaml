@@ -1,0 +1,35 @@
+# The headings on the start page, each with the keywords below it.
+# colour:      appears behind the topic when the mouse is over it
+# keywords:    each keyword gets its own page with the papers that use it (see papers.yaml)
+# subheadings: extra headings below the topic on the page Research
+
+- name: Welfare State
+  colour: "#e4121b"
+  keywords:
+    - Welfare state change
+    - Welfare attitudes
+    - Deservingness
+    - Poverty
+    - Austerity
+    - Welfare regimes
+    - Decent work
+
+- name: Artificial Intelligence
+  colour: "#0b3bd9"
+  keywords:
+    - Language models
+    - Text classification
+    - Validation
+    - Chatbots
+    - Motivated reasoning
+
+- name: Political Education
+  colour: "#ffd900"
+  keywords:
+    - Political knowledge
+    - Misinformation
+    - Young people
+    - Students as partners
+    - Science education
+  subheadings:
+    - Science education

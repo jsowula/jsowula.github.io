@@ -1,0 +1,11 @@
+{{- /* average grade and one dot per evaluation. grade: course or lecturer */ -}}
+{{- $grade := .grade }}{{ $sum := 0.0 }}{{ $responses := 0 }}{{ $seen := newScratch -}}
+{{- range .evaluations }}{{ $sum = add $sum (mul .responses (index . $grade)) }}{{ $responses = add $responses .responses }}{{ end -}}
+<div class="scale">
+<p><b>{{ printf "%.1f" (div $sum $responses) }}</b>{{ title $grade }}</p>
+<div class="dots" aria-hidden="true">
+{{- range .evaluations }}{{ $g := index . $grade }}{{ $at := printf "%.1f" $g }}{{ $up := or ($seen.Get $at) 0 }}{{ $seen.Set $at (add $up 1) }}
+<i style="{{ printf "--v:%.3f;--up:%d" (div (sub $g 1.0) 4.0) $up | safeCSS }}" title="{{ .name }}, {{ .semester }}: {{ $at }}"></i>
+{{- end }}
+</div>
+</div>

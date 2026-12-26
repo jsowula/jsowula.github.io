@@ -1,0 +1,9 @@
+{{- $where := print "content" .Path ".md" }}{{ $time := .Params.when -}}
+{{- if not $time }}{{ $from := partial "month.html" (dict "month" .Params.from "where" $where) -}}
+  {{- with .Params.to }}{{ $time = printf "%s to %s" $from (partial "month.html" (dict "month" . "where" $where)) }}{{ else }}{{ $time = print "Since " $from }}{{ end -}}
+{{- end }}
+  <li>
+    <h4>{{ .Title }}</h4>
+    {{ .Content }}
+    <p class="note">{{ $time }}.{{ with .Params.funder }} {{ . }}.{{ end }}{{ with .Params.amount }} {{ . }}.{{ end }}{{ with .Params.role }}<br>{{ . }}.{{ end }}</p>
+  </li>

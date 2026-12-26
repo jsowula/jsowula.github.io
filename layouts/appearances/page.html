@@ -1,0 +1,29 @@
+{{ define "main" }}
+<section class="page" aria-labelledby="h-appearances">
+<h2 id="h-appearances" tabindex="-1">{{ .Title }}</h2>
+{{ .Content }}
+<h3>Videos</h3>
+<ul class="videos">
+{{- range hugo.Data.videos }}
+  <li><a href="{{ .link }}"><span class="cover" aria-hidden="true">{{ .cover }}</span><span>{{ .title }}</span></a><p>{{ .about }}</p><p class="note">{{ .when }}</p></li>
+{{- end }}
+</ul>
+<h3>Press and blogs</h3>
+<ul class="rows">
+{{- range hugo.Data.press }}
+  <li>
+    <h4{{ with .lang }} lang="{{ . }}"{{ end }}><a href="{{ .link }}">{{ .title }}</a></h4>
+    <p>{{ .about }}</p>
+    {{- with .more }}
+    <p><a href="{{ .link }}">{{ .text }}</a></p>
+    {{- end }}
+    <p class="note">{{ .when }}</p>
+  </li>
+{{- end }}
+</ul>
+<h3>Talks and panels</h3>
+{{ partial "visits.html" hugo.Data.talks }}
+<h3>Conferences</h3>
+{{ partial "visits.html" hugo.Data.conferences }}
+</section>
+{{ end }}

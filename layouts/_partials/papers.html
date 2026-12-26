@@ -1,0 +1,21 @@
+{{- /* All papers from data/papers.yaml: newest first, then those without a year in the order of the file.
+       A misspelled heading or keyword stops the build with a message, and the website stays as it was. */ -}}
+{{- $headings := slice }}{{ $keywords := slice -}}
+{{- range hugo.Data.topics -}}
+  {{- $headings = $headings | append .name }}{{ with .subheadings }}{{ $headings = $headings | append . }}{{ end -}}
+  {{- $keywords = $keywords | append .keywords -}}
+{{- end -}}
+{{- $dated := slice }}{{ $open := slice }}{{ $used := slice -}}
+{{- range $i, $paper := hugo.Data.papers -}}
+  {{- $name := or .title (printf "number %d" (add $i 1)) -}}
+  {{- if not .title }}{{ errorf "data/papers.yaml: paper %s has no title" $name }}{{ end -}}
+  {{- if not (or .year .status) }}{{ errorf "data/papers.yaml: %q needs a year or a status" $name }}{{ end -}}
+  {{- if not .topics }}{{ errorf "data/papers.yaml: %q needs topics, for example topics: [%s]" $name (index $headings 0) }}{{ end -}}
+  {{- range .topics }}{{ if not (in $headings .) }}{{ errorf "data/papers.yaml: %q has the topic %q, which is not in data/topics.yaml" $name . }}{{ end }}{{ end -}}
+  {{- range .keywords }}{{ if not (in $keywords .) }}{{ errorf "data/papers.yaml: %q has the keyword %q, which is not in data/topics.yaml" $name . }}{{ end }}{{ end -}}
+  {{- with .keywords }}{{ $used = $used | append . }}{{ end -}}
+  {{- if .year }}{{ $dated = $dated | append (merge $paper (dict "order" (printf "%04d-%04d" (sub 9999 (int .year)) $i))) }}{{ else }}{{ $open = $open | append $paper }}{{ end -}}
+{{- end -}}
+{{- range $keywords }}{{ if not (in $used .) }}{{ warnf "data/topics.yaml: no paper uses the keyword %q yet" . }}{{ end }}{{ end -}}
+{{- $all := sort $dated "order" | append $open -}}
+{{- return $all -}}
